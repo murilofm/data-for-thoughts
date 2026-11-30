@@ -44,14 +44,34 @@ async function run() {
             const chart = page.locator('#od-chart');
             await chart.getByRole('button').first().waitFor();
             if (await chart.getByRole('button').count() !== 96) throw Error('Gráfico OD incompleto');
-            const plot = await chart.locator('svg').boundingBox();
+            const plot = await chart.locator(':scope > svg').boundingBox();
             const picker = await chart.locator('.od-picker').boundingBox();
             if (!plot || !picker || plot.height < 380 || picker.y < plot.y + plot.height - 1)
               throw Error('Controles sobre o gráfico OD');
-            await chart.getByRole('searchbox').fill('cambuci');
-            await chart.getByRole('searchbox').press('Enter');
-            if (!(await chart.locator('figcaption').innerText()).includes('−37%'))
-              throw Error('Seleção de Cambuci no gráfico OD');
+            const maps = chart.locator('.od-maps svg');
+            if (await maps.count() !== 2) throw Error('Mapas OD ausentes');
+            const leftMap = await maps.nth(0).boundingBox();
+            const rightMap = await maps.nth(1).boundingBox();
+            if (!leftMap || !rightMap || Math.abs(leftMap.y - rightMap.y) > 1 || rightMap.x < leftMap.x + leftMap.width)
+              throw Error('Mapas OD fora de duas colunas');
+            for (const map of await maps.all()) {
+              if (await map.locator('.od-map-districts path').count() !== 96) throw Error('Mapa OD incompleto');
+              const path = map.locator('[data-district="Cambuci"]');
+              await path.dispatchEvent('pointermove', { clientX: 120, clientY: 350 });
+              if (await chart.locator('.od-map-hover[d]:not([d=""])').count() !== 2 ||
+                  !await chart.locator('.od-tip').isVisible()) throw Error('Destaque OD desvinculado');
+              await path.dispatchEvent('click');
+              if (!(await chart.locator('figcaption').innerText()).includes('−37%') ||
+                  await chart.locator('.od-map-selection[d]:not([d=""])').count() !== 2)
+                throw Error('Seleção de Cambuci no mapa OD');
+              await chart.getByRole('combobox', {name:'Distrito no gráfico e nos mapas'}).selectOption('Bela Vista');
+            }
+            const tabStop = chart.locator('circle[tabindex="0"]');
+            if (await tabStop.count() !== 1) throw Error('Navegação por teclado no gráfico OD');
+            await tabStop.press('ArrowRight');
+            await tabStop.press('Enter');
+            if (await tabStop.getAttribute('aria-pressed') !== 'true' || await tabStop.count() !== 1)
+              throw Error('Seleção pelo teclado no gráfico OD');
             console.log('OD verified at ' + width + ' px');
             await page.getByRole('combobox',{name:'Distrito',exact:true}).selectOption('Barra Funda');
             await page.getByRole('combobox',{name:'Medida',exact:true}).selectOption('percent');

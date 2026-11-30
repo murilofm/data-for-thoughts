@@ -22,20 +22,29 @@
 <section class="paper methods" aria-labelledby="od-title">
 <h2 id="od-title">Menos moradores, mais viagens de carro?</h2>
 <p>A Bela Vista perdeu 13,6% dos moradores entre os censos de 2010 e 2022. Mesmo assim, a Pesquisa Origem e Destino estimou 7,7% mais viagens de carro saindo do distrito em um dia útil de 2023 do que em 2017. No Cambuci aconteceu o inverso. A população cresceu 22,2% e as viagens ao volante caíram 37,0%.</p>
-<link rel="stylesheet" href="./mobilidade.css?v=layout2">
+<link rel="stylesheet" href="./mobilidade.css?v=mapas1">
 <figure id="od-chart" hidden>
 <h3>12 distritos perderam moradores e ganharam viagens ao volante</h3>
 <p class="od-key">Os pontos laranja mostram esses 12 distritos. Cada ponto representa um dos 96 distritos da capital.</p>
 <svg height="391" role="group" aria-label="Variação de moradores e viagens ao volante por distrito"></svg>
-<div class="od-picker"><label>Buscar distrito<input type="search" placeholder="Digite parte do nome" autocomplete="off"></label><label>Selecionar distrito<select></select></label></div>
-<div class="od-tip" role="tooltip" hidden></div>
-<figcaption aria-live="polite"></figcaption></figure>
+<div class="od-picker"><label>Distrito no gráfico e nos mapas <select></select></label></div>
+<figcaption>
+  <div class="od-readout" aria-live="polite"></div>
+  <div class="od-maps">
+    <div><h4>Moradores <span>2010–2022</span></h4><svg viewBox="16 10 434 664" role="img" aria-label="Mapa da variação de moradores"></svg></div>
+    <div><h4>Viagens ao volante <span>2017–2023</span></h4><svg viewBox="16 10 434 664" role="img" aria-label="Mapa da variação de viagens ao volante"></svg></div>
+  </div>
+  <div class="od-legend" aria-label="Escala comum aos dois mapas"><strong>Variação percentual</strong><ul></ul></div>
+</figcaption>
+<div class="od-tip" aria-hidden="true" hidden></div>
+</figure>
+<p>Na capital, 65 dos 96 distritos registraram queda nas viagens ao volante. A soma das viagens estimadas caiu 8,4% entre 2017 e 2023.</p>
 <p class="od-method"><strong>Como ler.</strong> O Censo conta moradores em 2010 e 2022. A Pesquisa Origem e Destino do Metrô estima viagens em dias úteis em 2017 e 2023, pelo distrito de partida. Quem mora no Cambuci e dirige da Bela Vista para casa conta como uma partida da Bela Vista. Pequenas diferenças podem refletir variação amostral. As tabelas utilizadas não informam a margem de erro por distrito e modo.</p>
 <h3>E o congestionamento?</h3>
 <p>Na cidade inteira, a média anual da extensão máxima de lentidão no pico da tarde em dias úteis passou de 665 km em 2022 para 805 km em 2025. Em 2019, chegava a 1.079 km. Para saber se uma rua da Bela Vista ficou mais lenta, seria preciso comparar velocidades no mesmo trecho e horário.</p>
 <div class="linkline"><a href="https://www.metro.sp.gov.br/pesquisa-od/">Pesquisa Origem e Destino</a><a href="https://prefeitura.sp.gov.br/web/licenciamento/w/desenvolvimento_urbano/dados_estatisticos/info_cidade/ambiente_construido/transportes/260371">Tabelas por distrito · Infocidade</a><a href="./mobilidade.csv" download>Baixar viagens por distrito</a><a href="https://www.cetsp.com.br/media/1694993/relatorio-da-administracao-cet-2025-20marco2026-.pdf">Série de lentidão · CET</a></div>
 </section>
-<script type="module" src="./mobilidade.js?v=946947c"></script>
+<script type="module" src="./mobilidade.js?v=mapas1"></script>
 <section class="paper methods"><h2>O que muda com a medida?</h2>
 <p>De 2010 a 2022, Vila Andrade passou de 127.015 para 168.669 moradores. O ganho de 41.654 pessoas foi o maior da cidade. Em termos proporcionais, a Barra Funda liderou. Com uma população inicial de 14.383, o distrito cresceu 132,5% e chegou a 33.436 moradores.</p>
 <p>Na Bela Vista, que inspirou o <a href="../banksy-sao-paulo-e-a-bela-vista/">mapa de densidade de 2014</a>, a população caiu 13,6%. A contagem mostra quantas pessoas residiam no distrito em cada censo. Explicar a queda exige dados sobre nascimentos, mortes, migração e mudanças de moradia.</p>
